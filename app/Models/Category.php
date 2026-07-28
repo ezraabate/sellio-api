@@ -81,9 +81,11 @@ class Category extends Model
     public function fields(): HasMany
     {
         return $this->hasMany(
-            related: CategoryField::class,
-            foreignKey: 'category_id',
-        );
+            CategoryField::class,
+            'category_id',
+        )
+            ->orderBy('display_order')
+            ->orderBy('label');
     }
 
     /*
